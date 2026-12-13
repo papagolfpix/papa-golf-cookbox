@@ -1,0 +1,96 @@
+name: CookBox ZIP deployment
+on:
+  push:
+    branches: [main]
+    paths: ['CookBox-v*-TEST.zip', 'CookBox-v*-DEPLOY.zip']
+  workflow_dispatch:
+
+concurrency:
+  group: cookbox-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Validate and extract one complete release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, re, zipfile, pathlib, subprocess, json, stat
+          root=pathlib.Path('.')
+          pattern=re.compile(r'CookBox-v(\d+\.\d+(?:\.\d+)?)-(TEST|DEPLOY)\.zip')
+          if os.environ['EVENT_NAME']=='push':
+              names=subprocess.check_output(['git','diff','--name-only','--diff-filter=AM',os.environ['BEFORE'],os.environ['AFTER']],text=True).splitlines()
+              candidates=[n for n in names if pattern.fullmatch(n)]
+          else:
+              candidates=[p.name for p in root.glob('*.zip') if pattern.fullmatch(p.name)]
+          if len(candidates)!=1:
+              raise SystemExit('Upload exactly ONE new CookBox release ZIP to main.')
+          name=candidates[0]; match=pattern.fullmatch(name); version,channel=match.groups()
+          expected={'index.html','README.md','icon-192.png','icon-512.png','manifest.webmanifest','sw.js'}
+          folder=name[:-4]; stage=pathlib.Path(os.environ['RUNNER_TEMP'])/'cookbox-site'; stage.mkdir(exist_ok=False)
+          with zipfile.ZipFile(name) as archive:
+              entries=[i for i in archive.infolist() if not i.is_dir()]
+              names=[i.filename for i in entries]
+              if set(names)!={f'{folder}/{f}' for f in expected} or len(names)!=len(expected):
+                  raise SystemExit('Wrong folder or file list; expected exactly the six application files.')
+              if sum(i.file_size for i in entries)>50_000_000 or any(stat.S_ISLNK(i.external_attr>>16) for i in entries):
+                  raise SystemExit('Unexpected archive size or symbolic link.')
+              for entry in entries:
+                  (stage/pathlib.PurePosixPath(entry.filename).name).write_bytes(archive.read(entry))
+          html=(stage/'index.html').read_text(); readme=(stage/'README.md').read_text(); sw=(stage/'sw.js').read_text()
+          if f"APP_VERSION='{version} {channel}'" not in html or f'{version} {channel}' not in readme or f'{version} {channel}</small>' not in html:
+              raise SystemExit('Version mismatch in HTML or README.')
+          cache_version=version.replace('.','')
+          if f'papagolf-cookbox-{cache_version}-{channel.lower()}-' not in sw:
+              raise SystemExit('Service worker version mismatch.')
+          manifest=json.loads((stage/'manifest.webmanifest').read_text())
+          if manifest.get('start_url')!='./index.html' or {i['src'] for i in manifest['icons']}!={'icon-192.png','icon-512.png'}:
+              raise SystemExit('Manifest assets do not match package.')
+          old=re.search(r'CookBox (\d+\.\d+(?:\.\d+)?) (?:TEST|DEPLOY)',(root/'README.md').read_text()) if (root/'README.md').exists() else None
+          if old and tuple(map(int,version.split('.')))<tuple(map(int,old.group(1).split('.'))):
+              raise SystemExit('Refusing an older version. Roll back manually if intended.')
+          for i,script in enumerate(re.findall(r'<script>(.*?)</script>',html,re.S)):
+              p=pathlib.Path(os.environ['RUNNER_TEMP'])/f'cookbox-script-{i}.js';p.write_text(script);subprocess.run(['node','--check',str(p)],check=True)
+          subprocess.run(['node','--check',str(stage/'sw.js')],check=True)
+          for f in sorted(expected): (root/f).write_bytes((stage/f).read_bytes())
+          with open(os.environ['GITHUB_ENV'],'a') as env:
+              env.write(f'COOKBOX_ZIP={name}\nCOOKBOX_VERSION={version} {channel}\n')
+          PY
+      - name: Commit validated app files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html README.md icon-192.png icon-512.png manifest.webmanifest sw.js
+          git rm -- "$COOKBOX_ZIP"
+          git commit -m "Deploy CookBox $COOKBOX_VERSION"
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/cookbox-site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish CookBox
+        id: deployment
+        uses: actions/deploy-pages@v4
