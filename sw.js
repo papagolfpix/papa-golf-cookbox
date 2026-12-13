@@ -1,4 +1,4 @@
-const CACHE='papagolf-cookbox-107-test-1';
+const CACHE='papagolf-cookbox-108-test-1';
 const SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('papagolf-cookbox-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

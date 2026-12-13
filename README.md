@@ -1,5 +1,7 @@
-# Papa Golf CookBox 1.07 TEST
+# Papa Golf CookBox 1.08 TEST
 
-Based on 1.06 TEST. Expanded Makro PriceBook to 193 observed listings / 88 ingredient names. Automatic live ingredient, batch and per-100-ml cost estimates. Personal price overrides remain untouched and take precedence. Gross weights preferred; prepared-only quantities use measured recovery where available; item prices use actual counts or measured average item weights. Unknown quantities/prices remain uncosted and never become a full total. Saved prices are retained when reopening trials; older incomplete records show a separately labelled current estimate. CSV and complete backup include snapshots. No recipe changes based on price. Partial cached public catalogue, not verified for Samui; ingredient costs only.
+Based on exact 1.07 TEST six-file package. Adds 16 WILD draft recipes: nine botanical tonic/concentrate/sweetness trials and seven clear-to-red mixer variants, completing the revised nine-product poster range alongside the earlier nine mixers. Existing recipes, trials, draft, personal prices and PriceBook are retained. All additions are name/version deduplicated. Development and Recipe book have chevron category groups, and Development adds search; Batch entry has grouped recipe selector. Drafts remain in Development until approved. No live data migration or automatic formula overwrite.
 
-Upload the unopened CookBox-v1.07-TEST.zip using existing GitHub workflow. Back up Complete App Data first. Refresh, verify 1.07 TEST. Six files, same storage key and schema.
+Tonic trials are experimental, quinine-free, not shelf-life validated. Sweetened trials contain added sugar. The six 200 ml comparison drinks use the separately prepared Siam concentrate; automatic costing may be incomplete if the component or other non-produce items have no reference price. Existing PriceBook unchanged.
+
+Back up Complete App Data first. Upload unopened CookBox-v1.08-TEST.zip to existing GitHub automation, commit and refresh. Confirm 1.08 TEST. Six files, same storage key/schema.
