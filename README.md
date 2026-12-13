@@ -1,13 +1,13 @@
-# Papa Golf CookBox 1.04 TEST
+# Papa Golf CookBox 1.05 TEST
 
 ## Release notes
-Recovered 1.03 TEST (product catalogue, pricing, inventory and shopping) plus the 1.01 PWA shell. Adds 18 WILD draft recipes from the two supplied posters, without replacing matching name/version records. WILD RESET tested baseline remains separate from draft v2. Adds recipe JSON/pack paste or upload. Formulations, shelf life and nutritional claims are not commercially validated.
+Based on 1.04 TEST. Adds batch size multiplier and desired juice volume estimator, sourness/earthiness/warmth, multi-person Taste Panel with optional ingredient-specific relative votes, local FlavourIQ suggestions with review before saving a new version, and separate collected pulp, dehydrator input and unaccounted extraction residual. Recipe estimates are not guaranteed yields; fixed equipment retention must be calibrated from comparable runs. Historical dry recovery requires confirmed dehydrator input. Existing ingredient catalogue, WILD recipes and local backup schema remain intact.
 
 ## Deploy
-Upload all six files from this folder to the existing repository root and commit, or upload the intact versioned ZIP using the separately installed CookBox ZIP workflow. Keep the repository and Pages URL unchanged. Export Complete App Data before upgrading. Check the visible 1.04 TEST version. Do not clear site data. Refresh online to update the service worker. No cloud database or live sync; each device retains its own records. Dated JSON backups are separate and must not be uploaded to a public repository.
+Upload the intact CookBox-v1.05-TEST.zip through the existing automated GitHub workflow. Alternatively expand and upload the six files inside the enclosing folder. Export Complete App Data first. Keep the same Pages URL and do not clear site data. Refresh online and confirm 1.05 TEST.
 
-## Compatibility
-LocalStorage key `cookbox-recipe-lab-v1`, schema 1 retained. Existing recipe versions, batch records, current draft, catalogue, shopping data are kept; existing name/version entries are not replaced. New content appears under Develop, not the approved recipe book. Backup and recovery remains available. New devices get seeded benchmark and draft recipes. Casting/AI/camera features remain roadmap placeholders.
+## Use
+Batch entry > Batch size / estimated juice quantity changes reference targets only. Taste Panel > Add participant > desired relative sliders; Clear means no opinion. Finish each participant, save the batch, then use Group feedback & refinement. Review and edit the proposed recipe before saving a new version. Heuristic suggestions are not AI predictions or validated formulations; strongly conflicting votes are held neutral. Optional additions require allergy and preparation review. Full backups include new fields; CSV includes panel and scaling data. No cloud sync or live AI service.
 
-## Verification
-JavaScript syntax and Chromium DOM tests passed using simulated device storage (startup, existing records, navigation and duplicate import). TEST release; physical iPhone and GitHub deployment verification still required.
+## TEST status
+See delivery message for validation scope. Physical iPhone and live GitHub testing remain required.
