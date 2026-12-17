@@ -1,12 +1,12 @@
-# Papa Golf CookBox — 1.13 TEST
+# Papa Golf CookBox — 1.15 TEST
 
 Label generator added to the exact 1.11 TEST release, which was built on the 1.10 TEST archive (which includes the prior 1.09 recipe packs and Taste Panel persistence fix). Existing schema and localStorage key `cookbox-recipe-lab-v1` are unchanged. Existing records are not deliberately rewritten; new features add optional fields to the same data object.
 
 ## Update safely
 
 1. In the currently installed CookBox, go to Backup → Export Complete App Data. Save the JSON in Files / iCloud Drive; verify that it exists. Keep it until testing is complete.
-2. Upload the unopened `CookBox-v1.13-TEST.zip` using the existing GitHub deployment workflow, as for earlier releases. The ZIP has a single version-named enclosing folder containing exactly the six runtime files.
-3. Use the CookBox Refresh button once deployment has completed; confirm `1.13 TEST` in the header. Keep the existing origin / URL / installed Home Screen app. Do not clear website data or uninstall the app. If the old service worker remains, close and reopen CookBox, then use Refresh again.
+2. Upload the unopened `CookBox-v1.15-TEST.zip` using the existing GitHub deployment workflow, as for earlier releases. The ZIP has a single version-named enclosing folder containing exactly the six runtime files.
+3. Use the CookBox Refresh button once deployment has completed; confirm `1.15 TEST` in the header. Keep the existing origin / URL / installed Home Screen app. Do not clear website data or uninstall the app. If the old service worker remains, close and reopen CookBox, then use Refresh again.
 4. Verify your saved trials, participants and recipe book before starting production. If data appears missing, stop and retain the old backup. Import only after reviewing the restore preview; it replaces app data.
 
 ## New in 1.13 — Product Label Generator
@@ -41,3 +41,14 @@ JavaScript syntax check passed. Chromium test with inline packaged HTML and simu
 - Ingredient names only; no ratios or quantities.
 - Claims: 100% JUICE, NO ADDED SUGAR, NO ADDED WATER, suppressed when ingredients indicate otherwise.
 - Default 150 mL and local production date.
+
+## v1.14 TEST
+- Recipe Book always opens with all categories and recipes collapsed. Compact title/version rows; select one to expand. Closing its category clears the selected recipe. Search/filter narrows the categories without auto-expanding.
+- Adjust recipe / restore ingredient: choose earlier recipe version or measured saved trial, exact grams or yield-reference scaling, or enter a manual prepared quantity. Requires reason and confirmation. Creates a new approved recipe version with revision provenance; existing trials and feedback untouched. Output is an estimate, not an actual trial; missing purchase weights are not fabricated.
+- Home first two tiles occupy equal halves on iPad and narrow screens. Existing storage key, catalogue, labels and runtime assets retained.
+- Verification: Chromium inline HTML with simulated localStorage passed collapsed category and recipe navigation, collapse/reopen, sample WILD HEART 15 g to 5 g rollback and new approval, unchanged saved trials, and no page errors. Physical iPad, actual user records, live service worker and GitHub deployment not tested.
+
+## v1.15 TEST — Desired Yield controls
+
+- Minus and plus controls are adjacent in three matching increment rows on the left. Desired Yield input and live output are on the right, including narrow phone layouts. Existing increments, limits, direct entry, recipe scaling, reset and cart logic are unchanged.
+- Retains the v1.14 collapsed Recipe Book and recipe revision workflow. No changes to saved data schema or localStorage keys.
