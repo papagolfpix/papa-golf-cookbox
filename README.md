@@ -1,13 +1,33 @@
-# Papa Golf CookBox — 1.15 TEST
+# Papa Golf CookBox — 1.18 TEST
 
-Label generator added to the exact 1.11 TEST release, which was built on the 1.10 TEST archive (which includes the prior 1.09 recipe packs and Taste Panel persistence fix). Existing schema and localStorage key `cookbox-recipe-lab-v1` are unchanged. Existing records are not deliberately rewritten; new features add optional fields to the same data object.
+Built on the exact 1.17 TEST release, preserving its recipe accordion, rollback without retrial, product labels, shopping cart and paired yield buttons. Existing schema and localStorage key `cookbox-recipe-lab-v1` are unchanged. Existing records are not deliberately rewritten; new features add optional fields to the same data object.
 
 ## Update safely
 
 1. In the currently installed CookBox, go to Backup → Export Complete App Data. Save the JSON in Files / iCloud Drive; verify that it exists. Keep it until testing is complete.
-2. Upload the unopened `CookBox-v1.15-TEST.zip` using the existing GitHub deployment workflow, as for earlier releases. The ZIP has a single version-named enclosing folder containing exactly the six runtime files.
-3. Use the CookBox Refresh button once deployment has completed; confirm `1.15 TEST` in the header. Keep the existing origin / URL / installed Home Screen app. Do not clear website data or uninstall the app. If the old service worker remains, close and reopen CookBox, then use Refresh again.
+2. Upload the unopened `CookBox-v1.18-TEST.zip` using the existing GitHub deployment workflow, as for earlier releases. The ZIP has a single version-named enclosing folder containing exactly the six runtime files.
+3. Use the CookBox Refresh button once deployment has completed; confirm `1.18 TEST` in the header. Keep the existing origin / URL / installed Home Screen app. Do not clear website data or uninstall the app. If the old service worker remains, close and reopen CookBox, then use Refresh again.
 4. Verify your saved trials, participants and recipe book before starting production. If data appears missing, stop and retain the old backup. Import only after reviewing the restore preview; it replaces app data.
+
+## New in 1.18 — Quick Taste Feedback & label profile
+
+- Open Quick Taste Feedback in any expanded Recipe Book recipe or Batch Entry (shortcut near the top of Batch Entry). Enter/dictate a note, select description, adjustment or both, optionally enter a participant, then Save Taste Feedback. Each note has a timestamp, recipe/version and batch ID where applicable. Saving a note does not save or modify the measured trial itself. Notes are retained in related-version history, including notes attached to a source trial; an abandoned draft may still have feedback associated with its recipe and draft ID.
+- Local keyword hints identify some common taste adjustment phrases for review, not automatic changes or AI predictions. Free-text feedback, historical trial measurements, numeric panel results and approved profiles are available through Review / share feedback with ChatGPT (copy or JSON export). The existing batch JSON handoff also includes related notes and profiles. No automatic upload or AI service is built in.
+- In the Recipe Book, enter a short consumer Taste Profile (up to 100 characters) and explicitly approve it. Profile approval applies only to that recipe version; new versions do not automatically inherit it. Raw feedback is never included in the product label. An approved recipe's 60 × 40 mm label includes the profile if the checkbox is selected; untick it if space is limited. The existing WILD artwork, ingredients, claims, code/version, bottle volume and production date are retained. If text cannot fit, image/print export is blocked rather than silently dropping ingredients or the profile. Review actual printed legibility.
+- Notes and profiles are included in Complete App Data backups under optional fields `quickTasteNotes` and `tasteProfiles`. Schema and storage key remain unchanged. Old backups without these fields remain valid.
+- Chromium simulated-storage tests: note saving from book and batch, local sourness hint, approved profile preview and checkbox, analysis payload, unchanged existing recipe/batch/draft records, persisted metadata, legacy backup validation and version isolation. Real iPad, actual user data, GitHub deployment, sharing and printer output remain untested.
+
+## New in 1.17 — Learned gross weight
+
+Enter prepared grams first. CookBox automatically estimates gross grams from weight-weighted actual saved measurements for the same ingredient and matching preparation method. A single sample is provisional. Leave method blank for the same preparation as historical unlabelled trials, or enter a consistent method name when different. Edit the gross field to record a real weight, use estimate to switch back, or confirm weighed if the actual reading equals the estimate. Saved estimates are separate from measured gross, retain source IDs and sample counts, and never train the recovery model. Historical records remain unchanged; CSV exports include separate estimate columns. No reference is invented for unmatched ingredients. Gross estimates can feed costing but actual measured recovery stays separate.
+
+## New in 1.16 — Ingredient Finder and default Desired Yield
+
+- Open Ingredient Finder in Recipe Book, Recipe Development or Batch Entry. Choose **What can I make?** to require every listed required ingredient to be available, or **Must contain selected ingredients** to require every selected ingredient in the recipe regardless of its other ingredients. Off (or no selected ingredients) displays all recipes. Explicit optional flags are respected; ingredients without such flags are treated as required. Search matches exact canonical ingredient names (case and whitespace normalized), not synonyms or substitutions.
+- Search the catalogue, tick ingredients, remove individual selections or clear. Each mode remembers its own selection and the active mode on this device, across screens and reloads. The count shows matching recipe versions. Almost Matches is a separate collapsed section in availability mode, listing recipes missing one or two ingredients. The filter does not track stock weights, alter saved recipe versions, modify trials or discard the current draft. The batch template selector disables New batch until a matching template is chosen.
+- Volume-based recipes now start at 500 ml (0.5 L) in the Recipe Book and newly created trials; Reset Desired Yield returns to 500 ml. Existing trial measurement fields and saved/unfinished scale plans are retained. New trial yield controls have adjacent plus/minus pairs and a litres entry field. For liquid trials without a reliable reference volume, 500 ml is a planning target only until the user enters a base yield; no unsupported scaling is performed. Book recipes with no reliable yield cannot be scaled. Non-volume recipes retain their original units and base quantity. Book yield changes are retained in memory for the session.
+- The original recipe proportions, trial records and feedback are unchanged. Ingredient Finder preferences are local to the device (not included in the Complete App Data export).
+- Tested using headless Chromium with representative synthetic recipes and upgrade data; physical iPad and live GitHub deployment require verification.
 
 ## New in 1.13 — Product Label Generator
 
@@ -48,7 +68,7 @@ JavaScript syntax check passed. Chromium test with inline packaged HTML and simu
 - Home first two tiles occupy equal halves on iPad and narrow screens. Existing storage key, catalogue, labels and runtime assets retained.
 - Verification: Chromium inline HTML with simulated localStorage passed collapsed category and recipe navigation, collapse/reopen, sample WILD HEART 15 g to 5 g rollback and new approval, unchanged saved trials, and no page errors. Physical iPad, actual user records, live service worker and GitHub deployment not tested.
 
-## v1.15 TEST — Desired Yield controls
+## v1.17 TEST — Desired Yield controls
 
 - Minus and plus controls are adjacent in three matching increment rows on the left. Desired Yield input and live output are on the right, including narrow phone layouts. Existing increments, limits, direct entry, recipe scaling, reset and cart logic are unchanged.
 - Retains the v1.14 collapsed Recipe Book and recipe revision workflow. No changes to saved data schema or localStorage keys.
