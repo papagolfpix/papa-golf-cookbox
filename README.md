@@ -1,3 +1,18 @@
+# CookBox v1.21 TEST
+
+Based on v1.20 TEST, retaining the same app identity, storage key and schema. Export Complete App Data before deployment. Upload the **unopened CookBox-v1.21-TEST.zip** via the existing workflow, then use Refresh in CookBox. Do not uninstall or clear website data. iOS can retain a cached home screen icon; the new files are included, but icon refresh depends on the device.
+
+## New in v1.21
+- 22 original draft pasta/sauce formulations: nine sauces, seafood marinara, seven mac & cheese variants, three lasagnas including zucchini sheets, and two component sauce drafts. Four portions by default for meals; components use estimated grams. No approved trials or shelf-life claims. The lasagna shopping lists use planned raw component ingredients (not a request to buy prepared sauces); component versions are fixed in the draft and not dynamically linked.
+- Develop > WILD Pasta sauces / WILD Pasta bakes > Add Recipe to Cart. Scale desired portions in Shopping Cart, consolidate by department, copy or share. Volume, count and grams stay distinct. Prepared-only weights are minimums; buy extra for trim and drained foods. Price coverage can be incomplete. Pantry water is described in the cooking method instead of added for purchase.
+- Provisional Evergreen formulation (100 g kale, 200 g cucumber, 15 g lime, 4 g mint) is only seeded if no existing WILD Evergreen recipe name exists. User's complete backup not supplied; existing local data is retained.
+- Count, gross, prepared order in both development and trial cards. Tighter spacing while retaining large fonts, zoom and touch controls. Save & start trial prompts before replacing current draft.
+- Live juice volume estimate uses measured single-ingredient, matching preparation actual yields when available, otherwise explicit provisional ingredient extraction factors. Unrecognised inputs or incomplete prepared weights suppress the guess. New copies can accept the estimate; ranges are heuristic, not validated or measured. Actual trials remain separate.
+- New chef-hat CB icon (192/512 PNG), cache revision.
+- Receipt prices: Products > Import receipt prices. Upload reviewed JSON or paste it; preview then apply. Format: {"format":"cookbox-receipt-v1","supplier":"Example store","date":"2026-12-18","items":[{"name":"Full cream milk","price":60,"quantity":1,"unit":"L","note":"Example only"}]}. Units kg/g/L/mL/item. Item names match the shared ingredient catalogue. Receipt source and previous price preserved; full receipt import included in backup; duplicate imports blocked. Planned recipe volume costs use mL/L prices without guessing density. Batch costs still require a compatible measured ingredient quantity; no automatic receipt OCR inside the app. Never use example prices as real prices.
+- Culinary references: Serious Eats, https://www.seriouseats.com/essential-italian-pasta-sauces and https://www.seriouseats.com/the-right-way-to-sauce-pasta ; RecipeTin Eats, https://www.recipetineats.com/baked-mac-and-cheese/ and https://www.recipetineats.com/tuna-mornay-casserole-pasta-bake/ ; safe temperature guidance https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures. Original formulations are starting points, not tested published recipes.
+
+---
 # CookBox v1.20 TEST
 
 Based on the exact saved v1.19 TEST. Same app identity, storage key and schema. Back up Complete App Data before updating. Upload the unopened `CookBox-v1.20-TEST.zip` using your existing GitHub deployment workflow; refresh and confirm 1.20 TEST. Do not uninstall or clear website data.
