@@ -1,3 +1,33 @@
+# CookBox v1.20 TEST
+
+Based on the exact saved v1.19 TEST. Same app identity, storage key and schema. Back up Complete App Data before updating. Upload the unopened `CookBox-v1.20-TEST.zip` using your existing GitHub deployment workflow; refresh and confirm 1.20 TEST. Do not uninstall or clear website data.
+
+## New in 1.20 — Independent recipe branching
+
+- **Copy as new recipe** is available on every Development recipe version and every expanded Recipe Book entry. Copy starts a new independent Draft V1 with a new recipe ID and family ID. The copied draft uses the source recipe's original formulation (not the current Desired Yield scaling); rename it and edit the planned ingredients.
+- Copy records source recipe ID, family, name, version and copy timestamp. The origin is displayed in the new draft and subsequent versions. Original recipe versions, trials, saved draft batches, taste notes/profiles, approved measurements, pulp baselines and cart records are not cloned or modified. The copy can be saved without changing the source. Future versions and approvals follow the new family only.
+- Ingredients, recipe quantities/units, preparation notes, equipment and written method are copied. The source yield becomes a planned, unmeasured reference. The copy does not inherit approval, product/menu code, rich guided-step media, commercial variants or validated claims. Review the copied method and any embedded old recipe references before cooking or approving.
+- New copies must have a distinct recipe name, start as Draft V1, and can be assigned an optional unique menu code. The source's menu code is not inferred for copies even when the name shares the WILD range. Subsequent versions retain the copy's origin. New branch records are included in Complete App Data without a schema/key change.
+
+## New in 1.20 — Ingredient editing and safety
+
+- Every new recipe or version has separate ingredient cards: direct ingredient name, prepared and whole grams, plus expandable item count, recipe quantity, unit, preparation method, note and optional flag. Food recipe quantity fields are expanded by default. Add or remove with buttons. The advanced text list remains for bulk pasting; explicitly apply/reset changed text before saving.
+- Compare the copy with its source: added, removed and changed ingredients are listed live. Source details remain for reference. Numeric and duplicate name/version validations apply; duplicate menu codes across recipe families are blocked. Save is confirmed only after verified app-storage persistence; cancel leaves the recipe unchanged.
+- Guard against unintentionally leaving/replacing an open recipe editor. Recipe Development locates the newly saved recipe by name; if Ingredient Finder hides it, clear the filter. Next-version yields are marked as planned references rather than inherited actual measurements.
+- JavaScript syntax checks, exact simulated-storage/DOM-handler tests for independent branching, validation, source preservation, follow-up version, food quantities, bulk paste, cancel and backup compatibility. The Chromium executable was unavailable here: no real-browser visual/runtime test, iPad test or live GitHub deployment was performed. TEST build; verify on your device before production use.
+
+---
+# CookBox v1.19 TEST
+
+Based on v1.18 TEST. Same storage key; back up Complete App Data before deployment. Upload the six runtime files to the same GitHub Pages root. Refresh in CookBox and verify 1.19 TEST.
+
+- Chef Papa Originals: Thai Beef Salad V1, historical reference, serves 4–6 (5 reference portions); original quantities and 8 guided steps. No fake trial.
+- Compact Recipe Book details: yield, ingredient list, cost and full method collapsible; taste notes and AI production export; juice labels at bottom.
+- Guided mode with Back/Next, spoken Repeat, pause/resume, original salad images, in-app countdown. Native iOS Voice Control may use visible controls or numbered overlay. No guaranteed Siri command or background timer alerts.
+- Food recipes use servings when recorded. Scale from Book then Adjust to create a new draft. Edit quantity/unit plus measured grams/count fields; preserve original. Unknown quantities remain unknown.
+- AI prompts exported as JSON or copied; no automatic media generation. Other recipes use existing method text split into steps, review before use.
+- Non-juice recipes do not receive WILD juice labels. Print recipe from Book; actual AirPrint/NIIMBOT operation not verified.
+
 # Papa Golf CookBox — 1.18 TEST
 
 Built on the exact 1.17 TEST release, preserving its recipe accordion, rollback without retrial, product labels, shopping cart and paired yield buttons. Existing schema and localStorage key `cookbox-recipe-lab-v1` are unchanged. Existing records are not deliberately rewritten; new features add optional fields to the same data object.
