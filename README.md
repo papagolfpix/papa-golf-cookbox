@@ -1,3 +1,9 @@
+# CookBox v1.30 TEST — Technique help expanded by default
+
+Based on v1.29 TEST. Each guided step that contains How to do this opens it automatically, including the existing illustrations and text. Its native chevron still allows manual collapse. New steps reopen by default; Full method, AI prompt, and the other accordions keep their existing collapsed state. Steps without technique help do not show an empty panel. No change to recipes, saved data, timers, baking options or icon. JavaScript syntax and simulated guided-step/regression tests passed. Physical iPad layout not separately tested.
+
+---
+
 # CookBox v1.29 TEST — Baking method at the baking stage
 
 Based on v1.28 TEST. The approved icon, app identity, database key and all existing recipe definitions and user records are retained. Export Complete App Data before the usual GitHub upload; refresh the existing shortcut.
