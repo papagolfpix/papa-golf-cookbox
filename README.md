@@ -1,3 +1,20 @@
+# CookBox v1.24 TEST
+
+Based on v1.23 TEST, including the confirmed design #2 icon and all existing recipes. Export Complete App Data and verify the backup first. Upload the unopened CookBox-v1.24-TEST.zip through your usual GitHub workflow, refresh the existing CookBox shortcut and confirm 1.24 TEST. No data migration or changes to storage identity. This is an optional TEST release; install whenever you are ready to test the new guided techniques.
+
+## Illustrated dough technique help
+In the Recipe Book guided preparation, the original mini baguettes, dinner rolls and focaccia now show compact core instructions for relevant steps. Tap the native question-mark/chevron “How to do this” to reveal technique notes and an optional illustration. The explanation is collapsed at each new step. Existing Next, Back, Repeat, timers, recipe quantities, print, and AI prompt functions remain. AI prompts include the detailed technique context, not image bytes. Original bread recipe timings remain as agreed: hand kneading 8–10 min, mixer 5–7 min, with texture as the endpoint. Illustrations are AI-generated technique references (not verified photographs of an actual trial). All image assets are embedded in index.html for offline use. No separate files outside the six-file runtime package. The help is matched to exactly the original recorded recipe/step; it does not rewrite local records or overwrite a user-adjusted recipe. Future steps may use techniqueHelp containing short, lines, and optional image/alt keys. JavaScript syntax and simulated upgrade/storage/guide tests passed, including original recipe preservation, closed help details, image references, AI prompts, and scaled recipe targets. No real-browser, iPad or live deployment test.
+
+---
+# CookBox v1.23 TEST
+
+Icon-only correction based on v1.22 TEST. The owner confirmed design #2 from the 15 December 2026 app icon selection: the luminous lime-green stylised CB plate, fork and knife on a dark-green background. The original approved image is `image-gen-2(5).png` (Library ID `libfile_35799095ecf08191a342f72f3472c1b6`). Use this artwork for future releases, not a substitute design. Both icon PNGs are direct crops/resizes of that original, trimming only the outer mock-up margin; no redesign. Keep the manifest filenames, start URL, storage key and schema identical. The versioned Apple touch icon, favicon and service worker cache have been updated. All v1.22 recipes and other functionality remain unchanged.
+
+Recovery: if adding CookBox again from Safari results in a separate local database, keep the original installed shortcut and external backups. In the new shortcut choose Backup & Recovery > Import Complete App Data, select the latest complete JSON backup from the old app, check the preview counts and date, export the required pre-restore safety copy and verify it before replacing the new shortcut's data. The import replaces local records; it does not merge databases. Verify recipes, saved batches, tasting notes and ingredient prices after restore, and refresh to seed missing built-in recipes if the backup predates v1.22. Export a fresh complete backup after verification. The app cannot automatically merge or recover data from a different iPad Home Screen web-app instance.
+
+Upload the unopened ZIP via the same GitHub workflow once your data recovery is verified. Refresh in your existing working app and check 1.23 TEST before considering a new Home Screen shortcut. iPadOS may retain an existing icon, so the correct icon on-device is not guaranteed without reinstalling a shortcut; do not delete an old shortcut before verifying data and a fresh backup. No direct iPad testing or deployment performed.
+
+---
 # CookBox v1.22 TEST
 
 Based on the saved v1.21 TEST package. Includes the same storage key, schema, manifest identity, start URL and existing recipe records. Export Complete App Data first; upload the unopened version-named ZIP using your existing workflow, then Refresh inside CookBox and check the version in the header.
