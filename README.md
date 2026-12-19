@@ -1,3 +1,39 @@
+# CookBox v1.29 TEST — Baking method at the baking stage
+
+Based on v1.28 TEST. The approved icon, app identity, database key and all existing recipe definitions and user records are retained. Export Complete App Data before the usual GitHub upload; refresh the existing shortcut.
+
+- Removes the standalone Bake Later section from each recipe. Start Preparing Recipe uses Bake & Serve by default. At final proof/preheat (rolls and baguettes) and at the bake step, switch between Bake & Serve and Par-bake & Freeze. Focaccia uses Bake & Freeze because it is fully baked before freezing. Pizza uses the same base par-bake, then either top and finish now or cool and freeze.
+- Only the selected instruction, timer and subsequent serving or packing step are displayed. Switching before baking updates the temperature and bake timer; the unchanged proof countdown is retained. The bake timer locks the choice until reset. The mode persists when saving and resuming. Select before putting food in the oven; allow the oven to reach the displayed temperature. Existing v1.28 freezer/finish sessions remain resumable. 
+- The freezer packing step includes a collapsed Finishing from frozen note. For already frozen products the quick Finish from frozen action is tucked at the bottom of the existing Full method chevron; no extra Recipe Book-level section. Print includes fresh and freezer instructions. AI metadata follows the displayed choice.
+- Fully baked plain bread: cool completely before wrapping, use a cool dry cupboard briefly, 1–2 days as a conservative quality target in Samui, freeze surplus sooner in humid conditions. No guaranteed ambient shelf life. Discard mouldy bread. Perishable topped pizza leftovers: refrigerate promptly (within 2 hours / 1 hour above 32°C), use within 3–4 days refrigerated or freeze, not cupboard storage.
+- Sources: https://www.kingarthurbaking.com/blog/2020/07/08/the-best-way-to-store-yeast-bread ; https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely . Previous par-bake trials remain unvalidated for these recipes. JavaScript syntax, simulated upgrades and recipe preservation, guided method selection, timers, mode resume, finished storage, scaling, print and AI tests passed. Physical iPad and kitchen trials not performed.
+
+---
+
+# CookBox v1.28 TEST — Bake Later
+
+Based on v1.27 TEST. Keep the approved icon, identity, backup key and existing records. Export Complete App Data before uploading the ZIP through the usual GitHub workflow. Refresh existing shortcut and confirm 1.28 TEST.
+
+- Original dinner rolls and mini baguettes: Recipe Book > Bake later — Freeze & Finish > Prepare & freeze or Finish from frozen. Separate guided preparation path, with matching preheat, bake, cooling and packing instructions, and a finishing step with adjustable timer. Resume saves the selected mode. Fresh method unchanged. Focaccia uses fully bake, freeze portions, refresh hot, rather than experimental par-baking.
+- New scalable two-base pizza recipe in Bread & dough, as an untested reference. Base-only ingredients/costs, toppings separate. Prepare now or freeze set bases flat; finish topped later.
+- Freeze at −18°C or colder; cool completely on rack, pack promptly, label as par-baked / finish before eating, date and quantity. Four-week quality target, not a shelf-life guarantee. Roll batch packaging of 4–6. Freezing does not kill harmful germs. 180°C / 5–10 min is an initial refresh check for fully baked rolls; true par-baked rolls require a potentially hotter/longer final bake. Bench and oven temperatures, time and crumb checks are trial guidance, not validated for the specific recipes. Do not eat uncooked dough. Test with thermometer and adjust for size.
+- Existing recipe record and trial data unchanged; a single new pizza reference seeds only if missing. Options match original lean-dough recipes and step text, not incompatible revised recipes. Finish workflow excludes ingredients to introduce, except toppings are separate. Freezer workflow uses the same existing adjustable timers / reminder handoff limitations. Printed recipe includes both methods and per-step AI copy uses the selected workflow.
+- References: https://www.kingarthurbaking.com/recipes/homemade-brown-and-serve-rolls-recipe ; https://www.homebaking.at/en/haback-baguette/ ; https://www.kingarthurbaking.com/blog/2014/04/25/homemade-frozen-pizza ; https://www.kingarthurbaking.com/blog/2023/12/20/freeze-bread ; https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety . JavaScript syntax and simulated upgrade, recipe preservation, scaling, guided mode selection/resume, timer, print, and AI step tests passed. No recipe trial or live device deployment performed.
+
+---
+
+# CookBox v1.27 TEST — Temperature-aware bread proofing
+
+Based on v1.26 TEST, preserving the approved design #2 icon, storage key, recipe records, existing functions and timers. Optional TEST update; export Complete App Data before installing through your usual GitHub workflow. Refresh the existing CookBox shortcut and confirm 1.27 TEST.
+
+- Mini baguettes, dinner rolls and focaccia: concise benchmark bench temperatures (22–25°C); check earlier or use a cooler spot above this target. 25°C is a proofing-quality target, not a universal safety cutoff.
+- Original lean doughs: optional covered chilled first or final rise at 4°C or colder, approximately 8–12 hours as a planning estimate, with early checks for overproofing. Prefer one chilled rise and use the dough's readiness, not the timer, to decide when to continue. Do not leave dough out overnight or taste raw dough. Cold proofing experimental, not individually trial-validated. The bench times are unchanged; use the existing adjustable timer for the selected option.
+- Proofing options are present in the guided step, expanded technique help, Full method, print view and AI context. They match existing unchanged recipe/step records, without overwriting any saved formulas or trial data. Do not assume the same schedule for recipes revised with new ingredients such as eggs or milk.
+- References: King Arthur Baking, *What is proofing bread?* https://www.kingarthurbaking.com/blog/2023/08/31/proofing-bread ; *Can you refrigerate bread dough and bake it later?* https://www.kingarthurbaking.com/blog/2021/09/28/how-to-refrigerate-bread-dough-to-bake-later ; FDA, *Handling Flour Safely* https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know .
+- JavaScript syntax and simulated upgrade/regression, proofing display, data preservation, admin panel and timer checks. No actual iPad or recipe trial, live app deployment or service-worker update was performed.
+
+---
+
 # CookBox v1.26 TEST
 
 Based on v1.25 TEST including the Admin beta profile panel, the approved app icon and all existing recipes. Export Complete App Data before deployment; upload the unopened ZIP via the usual GitHub workflow and Refresh. Confirm 1.26 TEST. Same app identity and database key.
