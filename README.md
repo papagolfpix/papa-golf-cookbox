@@ -1,3 +1,14 @@
+# CookBox v1.22 TEST
+
+Based on the saved v1.21 TEST package. Includes the same storage key, schema, manifest identity, start URL and existing recipe records. Export Complete App Data first; upload the unopened version-named ZIP using your existing workflow, then Refresh inside CookBox and check the version in the header.
+
+## Bread & dough
+Three untested Reference recipes from the 18 December bread discussion: Mini Baguettes (3 pieces), Dinner Rolls (8 pieces), and Focaccia (8 pieces from one tray). Reference means ready to prepare, not an approved/recorded trial. In Recipe Book choose Bread & dough, adjust desired portions (one portion = one piece), and start guided preparation or add to the cart. In Develop, load a new trial or create the next version for refinement. Base quantities: 500 g flour with 330 g water (baguettes/rolls) or 400 g water (focaccia), 5 g instant yeast and 10 g salt; optional 10 g oil in the basic dough, 30 g oil in focaccia. Water and optional oil are explicitly identified; planned shopping/cost quantities include them, so check pantry supplies and remove unused ingredients when adapting. Recipe cost depends on catalogue prices. No measured results fabricated. The new recipes seed once; they do not overwrite previously saved versions. The original green/gold chef-hat CB PNGs remain unchanged.
+
+## iPad icon
+The Apple touch icon and favicon now have the v=122 reference; service worker shell cache revised, manifest icon filenames and app identity unchanged. Installed iPad Home Screen icons may remain cached independently of app updates. After exporting and verifying a Complete App Data backup in Files/iCloud Drive, update via Refresh. If necessary, open the existing live app URL in Safari, tap Share > Add to Home Screen (Open as Web App), tap Add. If possible retain the original shortcut until the new one has the correct icon and your data is confirmed, restoring the backup if needed. Do not clear Safari website data or delete your only app shortcut without a verified external backup. Device-specific icon refresh cannot be guaranteed. No live iPad deployment performed. JavaScript syntax checks and simulated-storage/DOM tests passed for v1.21 to v1.22 migration, preservation of existing recipe IDs, draft notes and catalogue prices, duplicate prevention, backup validation, recipe scaling, guide metadata, shopping cart and trial scaling. Local Chromium binary was unavailable, so no real-browser UI or iPad test was performed.
+
+---
 # CookBox v1.21 TEST
 
 Based on v1.20 TEST, retaining the same app identity, storage key and schema. Export Complete App Data before deployment. Upload the **unopened CookBox-v1.21-TEST.zip** via the existing workflow, then use Refresh in CookBox. Do not uninstall or clear website data. iOS can retain a cached home screen icon; the new files are included, but icon refresh depends on the device.
