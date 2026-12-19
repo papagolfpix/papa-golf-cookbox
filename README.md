@@ -1,3 +1,10 @@
+# CookBox v1.32 TEST — Dough experiments and compact timer
+
+- Single-row timer: tap the displayed time to adjust minutes; while running or paused it is a read-only countdown. Start/Resume, Pause, Stop, Reset and optional reminder remain. Help moved to Menu.
+- Seven standard bread/pizza references, including new thin & crispy, Neapolitan-inspired (home oven), and thick pan styles. Separate 50/50 beer/water trial recipes for rolls and pizza bases; tap Try beer & water on each unchanged dough reference to create its own variant. Beer contains alcohol; residual alcohol may remain. Adjust, scale, cost and test independently.
+- Expanded offline technique illustrations, including matched before/after proofing, realistic hand technique, bake and frozen finishing stages. Images are generated illustrative guidance, not measured results.
+- Original recipes, data storage key, backup schema, approved icon and guided workflows are retained. New timings are starting trials, not kitchen-validated.
+
 # CookBox v1.31 TEST — Compact kitchen navigation
 
 Based on v1.30 TEST. The original nine navigation destinations, refresh, Screen wake control, text-size adjustment and Voice help move into one native Menu dropdown. Header always shows CookBox, version, current page, truthful short wake status, and text-size percentage. Full wake status remains in the menu. The menu closes on navigation, outside tap or Escape. Navigating away from a guided session saves it and leaves a running timer with its existing limitations.
