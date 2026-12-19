@@ -1,3 +1,11 @@
+# CookBox v1.31 TEST — Compact kitchen navigation
+
+Based on v1.30 TEST. The original nine navigation destinations, refresh, Screen wake control, text-size adjustment and Voice help move into one native Menu dropdown. Header always shows CookBox, version, current page, truthful short wake status, and text-size percentage. Full wake status remains in the menu. The menu closes on navigation, outside tap or Escape. Navigating away from a guided session saves it and leaves a running timer with its existing limitations.
+
+Repeat, Back, Next/Finish and the current step/progress bar are now together at the top of guided preparation; the progress/control strip stays visible below the compact header while scrolling. No duplicate controls. Instructions and illustrations still open as before. Timer card has tighter spacing and concise idle reminder copy; the setup and existing reminder warnings remain unchanged. JavaScript syntax, simulated upgrade/regression, menu markup/current-page status, guided control placement and navigation with a running timer passed. Physical iPad and actual browser layout tests remain pending (the local browser executable is unavailable). No changes to recipes, database, icon or backup format. Export a complete backup before your usual update; keep the existing Home Screen shortcut. 
+
+---
+
 # CookBox v1.30 TEST — Technique help expanded by default
 
 Based on v1.29 TEST. Each guided step that contains How to do this opens it automatically, including the existing illustrations and text. Its native chevron still allows manual collapse. New steps reopen by default; Full method, AI prompt, and the other accordions keep their existing collapsed state. Steps without technique help do not show an empty panel. No change to recipes, saved data, timers, baking options or icon. JavaScript syntax and simulated guided-step/regression tests passed. Physical iPad layout not separately tested.
